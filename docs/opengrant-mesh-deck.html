@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenGrant Mesh — Conformance &amp; Architecture Deck</title>
+  <style>
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #070b14;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      padding: 42px 54px 36px 54px;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.12), transparent 38%),
+                  radial-gradient(circle at 12% 88%, rgba(56, 189, 248, 0.10), transparent 42%),
+                  #0b1120;
+      page-break-after: always;
+      break-after: page;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+
+    h1, h2, h3, p, ul {
+      margin: 0;
+    }
+
+    .slide-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      white-space: nowrap;
+    }
+
+    .pill.blue {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #1e293b;
+      padding-top: 12px;
+      margin-top: 18px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .mono {
+      font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .card.emerald {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), rgba(15, 23, 42, 0.9));
+    }
+
+    .card.sky {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), rgba(15, 23, 42, 0.9));
+    }
+
+    .card.amber {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.07), rgba(15, 23, 42, 0.9));
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .cover-hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .cover-title {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .cover-sub {
+      font-size: 18px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .meta-item {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px 15px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+
+    .meta-val {
+      font-size: 13px;
+      color: #e2e8f0;
+      word-break: break-all;
+    }
+
+    .jury-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .jury-chip {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .jury-chip strong {
+      display: block;
+      font-size: 13px;
+      color: #34d399;
+      margin-bottom: 3px;
+    }
+
+    .jury-chip span {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      line-height: 1.35;
+      display: block;
+    }
+
+    .bullet-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+
+    .bullet-list strong {
+      color: #f8fafc;
+    }
+
+    .stat-num {
+      font-size: 34px;
+      font-weight: 800;
+      color: #34d399;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-num.blue {
+      color: #38bdf8;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #1e293b;
+      font-size: 12.5px;
+    }
+
+    .badge-pass {
+      font-size: 11px;
+      font-weight: 700;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .dag-row {
+      display: grid;
+      grid-template-columns: 1fr 22px 1fr 22px 1fr 22px 1fr;
+      align-items: stretch;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .dag-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: #34d399;
+    }
+
+    .dag-step {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .dag-num {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      line-height: 22px;
+      text-align: center;
+      border-radius: 50%;
+      background: #10b981;
+      color: #052e16;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .dag-step h3 {
+      font-size: 14.5px;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+
+    .dag-step p {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #cbd5e1;
+    }
+
+    .shot-frame {
+      background: #060a12;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .shot-frame img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 8px;
+      border: 1px solid #1e293b;
+    }
+
+    .shot-cap {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    .shot-cap strong {
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide">
+    <div class="header">
+      <div>
+        <div class="eyebrow">Devpost Open Agentic Web Challenge · $10,000 Cash</div>
+        <div class="slide-title">OpenGrant Mesh</div>
+      </div>
+      <div class="pill">MVP Profile 0.3 · Stage-1 Conformant</div>
+    </div>
+
+    <div class="content">
+      <div class="cover-hero">
+        <div>
+          <h1 class="cover-title">Browser-Native<br />Multi-Agent Grant Hub</h1>
+          <p class="cover-sub">
+            An Open Agentic Website that discovers global grants, audits jurisdiction &amp; W-8BEN/KYC eligibility, computes milestone EV/hr budgets, and synthesizes rubric-aligned briefs—with zero server-side agent execution.
+          </p>
+          <div class="jury-grid">
+            <div class="jury-chip">
+              <strong>Tech (25%)</strong>
+              <span>Pure ESM browser DAG + BYOK router</span>
+            </div>
+            <div class="jury-chip">
+              <strong>Design (25%)</strong>
+              <span>Live DAG trace &amp; 8/8 self-tester</span>
+            </div>
+            <div class="jury-chip">
+              <strong>Impact (25%)</strong>
+              <span>Cross-border compliance clarity</span>
+            </div>
+            <div class="jury-chip">
+              <strong>Idea (25%)</strong>
+              <span>Portable grant_mesh network</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta-list">
+          <div class="meta-item">
+            <div class="meta-label">Live Open Agentic Website (GitHub Pages)</div>
+            <div class="meta-val mono">https://alphonshhhomenicmtu.github.io/opengrant-mesh-agentic-web/</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Agent Manifest (HTTP/2 200 · CORS *)</div>
+            <div class="meta-val mono">.../opengrant-mesh-agentic-web/agent-manifest.json</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Open-Source Repository (Apache-2.0)</div>
+            <div class="meta-val mono">https://github.com/alphonshhhomenicmtu/opengrant-mesh-agentic-web</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">63s 1080p Demo Video (YouTube)</div>
+            <div class="meta-val mono">https://www.youtube.com/watch?v=IcZta5OiItA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>OpenGrant Mesh · Apache-2.0 Open Source</span>
+      <span>Slide 1 / 6</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PROBLEM & IMPACT -->
+  <section class="slide">
+    <div class="header">
+      <div>
+        <div class="eyebrow">Potential Impact &amp; Quality of Idea</div>
+        <div class="slide-title">Problem &amp; Why the Open Agentic Web Matters</div>
+      </div>
+      <div class="pill blue">Global Builder Compliance</div>
+    </div>
+
+    <div class="content">
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <div class="card amber">
+          <h3 style="font-size: 18px; color: #fbbf24; margin-bottom: 12px;">The Status Quo: Fragmented &amp; Closed-Walled</h3>
+          <ul class="bullet-list">
+            <li><strong>Hidden Eligibility Traps:</strong> Builders spend days building before discovering country exclusions (e.g., BR, RU, CA-QC), age-of-majority rules, or unsupported payout rails.</li>
+            <li><strong>Opaque Rubric &amp; Budget Math:</strong> Judging criteria, milestone splits, and expected value per hour (EV/hr) are buried across PDFs and Devpost tabs.</li>
+            <li><strong>Walled-Garden AI Wrappers:</strong> Proprietary SaaS bots lock data behind API keys and server proxies, preventing personal agents from inspecting or composing grant workflows.</li>
+          </ul>
+        </div>
+
+        <div class="card emerald">
+          <h3 style="font-size: 18px; color: #34d399; margin-bottom: 12px;">OpenGrant Mesh: Interoperable &amp; Transparent</h3>
+          <ul class="bullet-list">
+            <li><strong>Machine-Readable First:</strong> Exposes <span class="mono">agent-manifest.json</span> and <span class="mono">grant_mesh.network.json</span> over public CORS so any compliant agent can discover and run tools.</li>
+            <li><strong>Deterministic Compliance Guardrails:</strong> Verifies jurisdiction, W-8BEN / W-9 tax forms, and payout rails (Bank Wire, PayPal, Hyperwallet) before a single line of code is written.</li>
+            <li><strong>Zero-Custody Visitor Privacy:</strong> All reasoning runs in the visitor's browser tab; BYOK keys stay in memory and are never sent to the host or peer origins.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Browser-native execution (<span class="mono">self_contained_runtime: true</span>) with zero server-side agent state.</div>
+        </div>
+        <div class="card">
+          <div class="stat-num blue">4 Grants</div>
+          <div class="stat-label">Indexed programs ($5,000 to $25,000 pools) with live jurisdiction &amp; EV/hr rubric modeling.</div>
+        </div>
+        <div class="card">
+          <div class="stat-num">0 Keys</div>
+          <div class="stat-label">Required to test via Offline Deterministic Demo Mode—instant evaluation for judges and visitors.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>OpenGrant Mesh · Cross-Border Grant &amp; Rubric Auditing</span>
+      <span>Slide 2 / 6</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: STAGE-1 CONFORMANCE PROOF -->
+  <section class="slide">
+    <div class="header">
+      <div>
+        <div class="eyebrow">Stage-1 Automated Conformance Gate</div>
+        <div class="slide-title">Worldwide Agentic Web MVP Profile 0.3 Proof</div>
+      </div>
+      <div class="pill">8 / 8 Browser Checks PASS</div>
+    </div>
+
+    <div class="content">
+      <div class="grid-2" style="align-items: start;">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="check-row">
+            <span>1. <span class="mono">agent-manifest.json</span> declares <span class="mono">worldwide-agentic-web-mvp-0.3</span></span>
+            <span class="badge-pass">PASS</span>
+          </div>
+          <div class="check-row">
+            <span>2. Manifest indexes <span class="mono">grant_mesh</span> with <span class="mono">front_man: grant_concierge</span></span>
+            <span class="badge-pass">PASS</span>
+          </div>
+          <div class="check-row">
+            <span>3. <span class="mono">grant_mesh.network.json</span> (<span class="mono">neuro-san-network-json</span>) 6 agents</span>
+            <span class="badge-pass">PASS</span>
+          </div>
+          <div class="check-row">
+            <span>4. BYOK LLM Router (<span class="mono">demo, otari, openai, gemini, anthropic, ollama</span>)</span>
+            <span class="badge-pass">PASS</span>
+          </div>
+          <div class="check-row">
+            <span>5. <span class="mono">deployment.mode: "static"</span> &amp; <span class="mono">self_contained_runtime: true</span></span>
+            <span class="badge-pass">PASS</span>
+          </div>
+          <div class="check-row">
+            <span>6. <span class="mono">peer_policy</span> allowlist + <span class="mono">require_user_consent: true</span></span>
+            <span class="badge-pass">PASS</span>
+          </div>
+          <div class="check-row">
+            <span>7. 4-agent DAG executes deterministically with zero API key</span>
+            <span class="badge-pass">PASS</span>
+          </div>
+          <div class="check-row">
+            <span>8. Live HTTP/2 200 &amp; <span class="mono">Access-Control-Allow-Origin: *</span></span>
+            <span class="badge-pass">PASS</span>
+          </div>
+        </div>
+
+        <div class="card sky" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3 style="font-size: 17px; color: #7dd3fc; margin-bottom: 12px;">Discovery &amp; Federation Artifacts</h3>
+            <ul class="bullet-list" style="font-size: 13.5px; gap: 9px;">
+              <li><strong>Dual Manifest Paths:</strong> Root <span class="mono">./agent-manifest.json</span> + <span class="mono">./.well-known/agent-manifest.json</span> + HTML <span class="mono">&lt;link rel="agent-manifest"&gt;</span>.</li>
+              <li><strong>Portable Linking (<span class="mono">nsdeploy-link/v1</span>):</strong> <span class="mono">links.json</span> exports <span class="mono">grant_mesh</span> and <span class="mono">grant_concierge</span> aliases for peer composition.</li>
+              <li><strong>Site Actions Contract:</strong> <span class="mono">site-actions.js</span> exposes 7 pure browser tools (<span class="mono">list_programs</span>, <span class="mono">check_eligibility</span>, <span class="mono">audit_milestone_budget</span>, <span class="mono">score_rubric</span>, <span class="mono">synthesize_proposal</span>, <span class="mono">shortlist_program</span>, <span class="mono">get_workspace_state</span>).</li>
+            </ul>
+          </div>
+          <div style="margin-top: 14px; padding: 10px 12px; border-radius: 8px; background: #070b14; border: 1px solid #1e293b; font-size: 12px; color: #94a3b8;">
+            <span class="mono">curl -sI .../agent-manifest.json | grep -i access-control</span><br />
+            <span class="mono" style="color: #34d399;">access-control-allow-origin: *</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>OpenGrant Mesh · Stage-1 Automated Conformance Verifier</span>
+      <span>Slide 3 / 6</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: ARCHITECTURE -->
+  <section class="slide">
+    <div class="header">
+      <div>
+        <div class="eyebrow">Technological Implementation</div>
+        <div class="slide-title">4-Agent Browser DAG &amp; BYOK LLM Router Architecture</div>
+      </div>
+      <div class="pill">Zero Build Step · Vanilla ESM</div>
+    </div>
+
+    <div class="content">
+      <div class="dag-row">
+        <div class="dag-step">
+          <div class="dag-num">1</div>
+          <h3>Grant Discovery</h3>
+          <p><span class="mono" style="font-size:11px; color:#7dd3fc;">grant_discovery_agent</span><br />Filters &amp; ranks programs by cash pool, credits, tags, and deadlines via <span class="mono">list_programs</span>.</p>
+        </div>
+        <div class="dag-arrow">&rarr;</div>
+        <div class="dag-step">
+          <div class="dag-num">2</div>
+          <h3>Eligibility Verifier</h3>
+          <p><span class="mono" style="font-size:11px; color:#7dd3fc;">eligibility_verifier_agent</span><br />Audits country exclusions, age rules, W-8BEN/W-9 tax forms, and payout rails.</p>
+        </div>
+        <div class="dag-arrow">&rarr;</div>
+        <div class="dag-step">
+          <div class="dag-num">3</div>
+          <h3>Budget Auditor</h3>
+          <p><span class="mono" style="font-size:11px; color:#7dd3fc;">milestone_budget_auditor</span><br />Computes 25%&times;4 rubric scores, 3-phase milestone splits, and EV/hr.</p>
+        </div>
+        <div class="dag-arrow">&rarr;</div>
+        <div class="dag-step">
+          <div class="dag-num">4</div>
+          <h3>Proposal Synthesizer</h3>
+          <p><span class="mono" style="font-size:11px; color:#7dd3fc;">proposal_synthesizer_agent</span><br />Generates submission brief, readiness checklist, and updates shortlist state.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card sky">
+          <h3 style="font-size: 16px; color: #7dd3fc; margin-bottom: 10px;">Multi-Provider Visitor BYOK LLM Router (<span class="mono">runtime.js</span>)</h3>
+          <ul class="bullet-list" style="font-size: 13px; gap: 7px;">
+            <li><strong>6 Supported Modes:</strong> Offline Deterministic Demo, Mozilla Otari, OpenAI, Google Gemini, Anthropic Claude, and Local Ollama.</li>
+            <li><strong>Graceful Fallback:</strong> On HTTP error, rate limit, or network failure, automatically falls back to deterministic local synthesis without losing trace telemetry.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="font-size: 16px; color: #f8fafc; margin-bottom: 10px;">Peer Federation Boundary (<span class="mono">peer_federation_broker</span>)</h3>
+          <ul class="bullet-list" style="font-size: 13px; gap: 7px;">
+            <li><strong>Strict Allowlist:</strong> Only origins in <span class="mono">allowed_peers</span> can be queried after explicit visitor consent (<span class="mono">approvePeer(origin)</span>).</li>
+            <li><strong>Zero Key Leakage:</strong> Visitor BYOK headers are strictly scoped to the chosen LLM endpoint and never forwarded to peer manifests.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>OpenGrant Mesh · Front Agent: grant_concierge</span>
+      <span>Slide 4 / 6</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: LIVE WALKTHROUGH -->
+  <section class="slide">
+    <div class="header">
+      <div>
+        <div class="eyebrow">Design &amp; Developer Experience</div>
+        <div class="slide-title">Live Interactive Console Walkthrough</div>
+      </div>
+      <div class="pill blue">Verified 1080p Captures</div>
+    </div>
+
+    <div class="content">
+      <div class="grid-2">
+        <div class="shot-frame">
+          <img src="screenshots/01-dag-pipeline-conformance.png" alt="4-Agent Browser DAG Pipeline and Stage-1 Conformance Self-Tester" />
+          <div class="shot-cap">
+            <strong>1. Multi-Agent DAG &amp; 8/8 Self-Tester:</strong> Executes Discovery &rarr; Eligibility &rarr; Budget Auditor &rarr; Proposal Synthesizer in one click with live Stage-1 conformance verification.
+          </div>
+        </div>
+        <div class="shot-frame">
+          <img src="screenshots/04-byok-router-peer-guard.png" alt="Multi-Provider BYOK LLM Router and Peer Federation Boundary Guard" />
+          <div class="shot-cap">
+            <strong>2. BYOK Router &amp; Peer Consent Guard:</strong> Switches cleanly across providers (e.g. Google Gemini) and blocks unlisted peer origins (<span class="mono">untrusted.example.com</span>) before any fetch.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>OpenGrant Mesh · Zero External CDN Dependencies · Inline SVG Favicon</span>
+      <span>Slide 5 / 6</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: VERIFICATION & ROADMAP -->
+  <section class="slide">
+    <div class="header">
+      <div>
+        <div class="eyebrow">Engineering Rigor &amp; Open Source</div>
+        <div class="slide-title">Verification Evidence &amp; Apache-2.0 Roadmap</div>
+      </div>
+      <div class="pill">18 / 18 Tests PASS</div>
+    </div>
+
+    <div class="content">
+      <div class="grid-3" style="margin-bottom: 20px;">
+        <div class="card emerald">
+          <div class="stat-num">18 / 18</div>
+          <div class="stat-label"><strong>Automated Unit &amp; Spec Tests</strong><br /><span class="mono" style="font-size:11.5px;">node --test tests/*.test.mjs</span><br />Manifest, DAG, BYOK fallback, peer guard, zero CJK &amp; zero secrets.</div>
+        </div>
+        <div class="card sky">
+          <div class="stat-num blue">0 Errors</div>
+          <div class="stat-label"><strong>Headless Chrome Audit</strong><br />0 console errors, 0 HTTP &ge; 400 responses on live GitHub Pages at 1920&times;1080.</div>
+        </div>
+        <div class="card">
+          <div class="stat-num">63s</div>
+          <div class="stat-label"><strong>1080p/30fps YouTube Demo</strong><br />Narrated walkthrough (<span class="mono">IcZta5OiItA</span>) + public Google Drive mirror.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 17px; color: #f8fafc; margin-bottom: 12px;">Post-Challenge Open-Source Roadmap (Apache-2.0)</h3>
+        <div class="grid-3" style="gap: 16px;">
+          <div>
+            <div style="font-size: 13.5px; font-weight: 700; color: #34d399; margin-bottom: 4px;">Phase 1: Federated Grant Index</div>
+            <p style="font-size: 12.5px; color: #cbd5e1; line-height: 1.45;">Enable peer-to-peer <span class="mono">nsdeploy-link/v1</span> discovery across community-hosted hackathon manifests.</p>
+          </div>
+          <div>
+            <div style="font-size: 13.5px; font-weight: 700; color: #38bdf8; margin-bottom: 4px;">Phase 2: Live Rubric Adapters</div>
+            <p style="font-size: 12.5px; color: #cbd5e1; line-height: 1.45;">Add pluggable static adapters for Superteam, Gitcoin, and Mozilla Otari milestone schemas.</p>
+          </div>
+          <div>
+            <div style="font-size: 13.5px; font-weight: 700; color: #fbbf24; margin-bottom: 4px;">Phase 3: Signed Attestations</div>
+            <p style="font-size: 12.5px; color: #cbd5e1; line-height: 1.45;">Export verifiable JSON conformance &amp; eligibility receipts for team grant applications.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Live App &amp; Deck: https://alphonshhhomenicmtu.github.io/opengrant-mesh-agentic-web/</span>
+      <span>Slide 6 / 6</span>
+    </div>
+  </section>
+
+</body>
+</html>

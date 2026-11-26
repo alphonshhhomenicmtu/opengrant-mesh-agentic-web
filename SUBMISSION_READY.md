@@ -6,6 +6,7 @@
 - **Live Open Agentic Website (GitHub Pages)**: `https://alphonshhhomenicmtu.github.io/opengrant-mesh-agentic-web/`
 - **Agent Manifest (`HTTP/2 200`, `Access-Control-Allow-Origin: *`)**: `https://alphonshhhomenicmtu.github.io/opengrant-mesh-agentic-web/agent-manifest.json`
 - **Network Definition (`HTTP/2 200`, `Access-Control-Allow-Origin: *`)**: `https://alphonshhhomenicmtu.github.io/opengrant-mesh-agentic-web/grant_mesh.network.json`
+- **6-Slide Conformance & Architecture Deck (PDF, `HTTP/2 200`)**: `https://alphonshhhomenicmtu.github.io/opengrant-mesh-agentic-web/opengrant-mesh-deck.pdf` (`docs/opengrant-mesh-deck.pdf`)
 - **YouTube Demo Video (Public, 63s, 1080p/30fps, -14 LUFS, oEmbed HTTP 200)**: `https://www.youtube.com/watch?v=IcZta5OiItA`
 - **Google Drive Video Mirror (Public Reader)**: `https://drive.google.com/file/d/1bYPNSpxT8UN0Tr9O0eaPAOw1VCLjaS1h/view?usp=sharing`
 
