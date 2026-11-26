@@ -1,0 +1,98 @@
+{
+  "brand": "OpenGrant Mesh",
+  "spec_profile": "worldwide-agentic-web-mvp-0.3",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "networks": [
+    {
+      "name": "grant_mesh",
+      "front_man": "grant_concierge",
+      "hocon": "./grant_mesh.network.json",
+      "description": "Multi-agent browser runtime that discovers global grants, verifies jurisdiction & KYC eligibility, audits milestone budgets & EV/hr, and synthesizes rubric-aligned proposals.",
+      "tags": [
+        "agentified-website",
+        "grants",
+        "compliance",
+        "budget-audit",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Run full multi-agent pipeline for Open Agentic Web Challenge from China (12h)",
+        "Am I eligible for the Open Agentic Web Challenge from China?",
+        "Audit milestone budget and EV/hr for Open Agentic Web Challenge",
+        "Compare programs with >= $8,000 prize pools and shortlist matches",
+        "Synthesize proposal brief for OpenGrant Mesh"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "supported_providers": [
+      "demo",
+      "otari",
+      "openai",
+      "gemini",
+      "anthropic",
+      "ollama"
+    ],
+    "supported_protocols": [
+      "openai-chat-completions",
+      "gemini-generate-content",
+      "anthropic-messages",
+      "ollama-chat"
+    ]
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8080",
+    "http://localhost:8080",
+    "https://worldwideagenticweb.org",
+    "https://alphonshhhomenicmtu.github.io"
+  ],
+  "peer_policy": {
+    "mode": "allowlist",
+    "require_user_consent": true,
+    "deny_origins": [],
+    "note": "Only contacts origins in allowed_peers after explicit visitor consent; never forwards visitor API keys to peer origins."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "grant_mesh",
+        "front_man": "grant_concierge",
+        "aliases": [
+          "grant_mesh",
+          "grant_concierge"
+        ],
+        "url": "./grant_mesh.network.json"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "list_programs",
+      "check_eligibility",
+      "audit_milestone_budget",
+      "score_rubric",
+      "synthesize_proposal",
+      "shortlist_program",
+      "get_workspace_state"
+    ]
+  }
+}

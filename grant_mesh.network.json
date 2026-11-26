@@ -1,0 +1,67 @@
+{
+  "format": "neuro-san-network-json",
+  "version": "0.3",
+  "network_name": "grant_mesh",
+  "front_man": "grant_concierge",
+  "llm_config": {
+    "model_name": "gpt-4o-mini",
+    "byok_override_allowed": true
+  },
+  "agents": {
+    "grant_concierge": {
+      "role": "Front Agent & DAG Orchestrator",
+      "instructions": "You are the OpenGrant Mesh concierge. Orchestrate the multi-agent DAG (grant_discovery_agent -> eligibility_verifier_agent -> milestone_budget_auditor_agent -> proposal_synthesizer_agent) or route targeted visitor questions to specialist agents. Always cite exact eligibility exclusions and never fabricate payout terms.",
+      "tools": [
+        "grant_discovery_agent",
+        "eligibility_verifier_agent",
+        "milestone_budget_auditor_agent",
+        "proposal_synthesizer_agent",
+        "peer_federation_broker",
+        "list_programs",
+        "shortlist_program",
+        "get_workspace_state"
+      ],
+      "allow_to_front": true
+    },
+    "grant_discovery_agent": {
+      "role": "Grant Discovery Agent",
+      "instructions": "Discover and rank global hackathons and developer grant programs by cash prize pool, credits, deadline, and domain tags.",
+      "tools": [
+        "list_programs"
+      ]
+    },
+    "eligibility_verifier_agent": {
+      "role": "Eligibility Verifier Agent",
+      "instructions": "Verify whether a builder's country or territory is eligible for a target program, check age-of-majority rules, and summarize payout rails and W-8BEN/KYC tax requirements.",
+      "tools": [
+        "check_eligibility",
+        "list_programs"
+      ]
+    },
+    "milestone_budget_auditor_agent": {
+      "role": "Milestone Budget Auditor Agent",
+      "instructions": "Evaluate a project against official judging rubric weights, compute milestone budget splits, and estimate expected value per hour (EV/hr) across prize tiers.",
+      "tools": [
+        "audit_milestone_budget",
+        "score_rubric",
+        "list_programs"
+      ]
+    },
+    "proposal_synthesizer_agent": {
+      "role": "Proposal Synthesizer Agent",
+      "instructions": "Synthesize a submission-ready grant proposal brief combining verified eligibility, milestone budget, rubric alignment, and shortlist actions.",
+      "tools": [
+        "synthesize_proposal",
+        "shortlist_program",
+        "get_workspace_state"
+      ]
+    },
+    "peer_federation_broker": {
+      "role": "Cross-Site Peer Federation Broker",
+      "instructions": "Inspect allowed_peers in agent-manifest.json and request explicit visitor consent before loading any external peer agent network. Never forward visitor API keys.",
+      "tools": [
+        "get_workspace_state"
+      ]
+    }
+  }
+}

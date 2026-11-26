@@ -1,0 +1,7 @@
+demo-video/
+*.mp4
+*.mov
+*.aiff
+*.wav
+.DS_Store
+node_modules/

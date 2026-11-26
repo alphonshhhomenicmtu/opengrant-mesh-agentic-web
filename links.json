@@ -1,0 +1,12 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "grant_mesh",
+      "front_man": "grant_concierge",
+      "manifest": "./agent-manifest.json",
+      "network_definition": "./grant_mesh.network.json"
+    }
+  ],
+  "peers": []
+}

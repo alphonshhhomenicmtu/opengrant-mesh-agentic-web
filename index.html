@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenGrant Mesh — Open Agentic Web MVP 0.3</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='20' cy='20' r='7' fill='%2338bdf8'/%3E%3Ccircle cx='44' cy='20' r='7' fill='%2322d3ee'/%3E%3Ccircle cx='32' cy='44' r='8' fill='%2334d399'/%3E%3Cpath d='M25 23 L39 23 M22 26 L30 38 M42 26 L34 38' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2" />
+        <circle cx="20" cy="20" r="7" fill="#38bdf8" />
+        <circle cx="44" cy="20" r="7" fill="#22d3ee" />
+        <circle cx="32" cy="44" r="8" fill="#34d399" />
+        <path d="M25 23 L39 23 M22 26 L30 38 M42 26 L34 38" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+      </svg>
+      <div>
+        <h1>OpenGrant Mesh</h1>
+        <p class="subtitle">Open Agentic Web MVP Profile 0.3 · Browser-Native Multi-Agent Grant &amp; Compliance Hub</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="badge" id="runtime-mode-badge">Offline Demo Mode (No Key)</span>
+      <button id="run-conformance-top" type="button" class="btn-secondary">Run Stage-1 Conformance</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card dag-card">
+      <div class="section-head">
+        <h2>Multi-Agent Browser DAG Pipeline</h2>
+        <span class="hint-inline">Zero server-side agent runtime · Tab-scoped execution</span>
+      </div>
+      <div class="dag-pipeline" id="dag-pipeline">
+        <div class="dag-node" data-agent="grant_discovery_agent">
+          <span class="dag-step">1</span>
+          <div>
+            <strong>Grant Discovery Agent</strong>
+            <small>Ranks global prize pools</small>
+          </div>
+        </div>
+        <div class="dag-arrow">&rarr;</div>
+        <div class="dag-node" data-agent="eligibility_verifier_agent">
+          <span class="dag-step">2</span>
+          <div>
+            <strong>Eligibility Verifier Agent</strong>
+            <small>Jurisdiction, KYC &amp; W-8BEN</small>
+          </div>
+        </div>
+        <div class="dag-arrow">&rarr;</div>
+        <div class="dag-node" data-agent="milestone_budget_auditor_agent">
+          <span class="dag-step">3</span>
+          <div>
+            <strong>Milestone Budget Auditor</strong>
+            <small>Rubric weights &amp; EV/hr</small>
+          </div>
+        </div>
+        <div class="dag-arrow">&rarr;</div>
+        <div class="dag-node" data-agent="proposal_synthesizer_agent">
+          <span class="dag-step">4</span>
+          <div>
+            <strong>Proposal Synthesizer Agent</strong>
+            <small>Submission brief &amp; checklist</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Agent Concierge &amp; Grant Audit</h2>
+        <div class="controls-row">
+          <label>Target Program
+            <select id="program-select">
+              <option value="open-agentic-web">Open Agentic Web Challenge ($10,000)</option>
+              <option value="mozilla-otari-builders">Mozilla Otari Open Agents Grant ($25,000)</option>
+              <option value="solana-global-builders">Solana Global Agentic Grants ($15,000)</option>
+              <option value="concordium-trusted-agents">Concordium Trusted Agents Grant ($8,000)</option>
+            </select>
+          </label>
+          <label>Country Code
+            <select id="country-select">
+              <option value="CN">CN (China — Eligible)</option>
+              <option value="US">US (United States — Eligible)</option>
+              <option value="SG">SG (Singapore — Eligible)</option>
+              <option value="DE">DE (Germany — Eligible)</option>
+              <option value="BR">BR (Brazil — Excluded in OAW)</option>
+              <option value="RU">RU (Russia — Excluded)</option>
+            </select>
+          </label>
+          <label>Est. Hours
+            <input id="hours-input" type="number" min="1" max="500" value="12" />
+          </label>
+        </div>
+
+        <div class="sample-queries" id="sample-queries"></div>
+
+        <form id="query-form" class="query-form">
+          <input id="query-input" type="text" value="Run full multi-agent pipeline for Open Agentic Web Challenge from China (12h)" required />
+          <button type="submit">Run Agent DAG</button>
+        </form>
+
+        <h3>Agent Response</h3>
+        <pre id="agent-output" class="output-box">Ready. Click "Run Agent DAG" or choose a sample query above.</pre>
+
+        <h3>Execution Trace (DAG Telemetry)</h3>
+        <pre id="trace-output" class="trace-box">[]</pre>
+      </section>
+
+      <div class="right-col">
+        <section class="card">
+          <h2>2. Visitor BYOK LLM Router</h2>
+          <p class="hint">Keys stay in tab memory only and are never persisted or sent to this host or peer sites.</p>
+          <label>Provider
+            <select id="router-provider">
+              <option value="demo">Offline Demo Mode (Zero API Key)</option>
+              <option value="otari">Mozilla Otari (https://api.otari.ai/api/v1)</option>
+              <option value="openai">OpenAI (Chat Completions)</option>
+              <option value="gemini">Google Gemini (GenerateContent)</option>
+              <option value="anthropic">Anthropic Claude (Messages API)</option>
+              <option value="ollama">Local Ollama (http://localhost:11434)</option>
+            </select>
+          </label>
+          <div class="controls-row-2">
+            <label>Router Base URL
+              <input id="router-url" type="url" placeholder="https://api.otari.ai/api/v1" />
+            </label>
+            <label>Model
+              <input id="router-model" type="text" value="deterministic-dag-v1" />
+            </label>
+          </div>
+          <label>API Key (Optional — blank uses Offline Demo Mode)
+            <input id="router-key" type="password" placeholder="Leave blank for rich deterministic offline mode" />
+          </label>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <h2>3. MVP Profile 0.3 Stage-1 Conformance</h2>
+            <span class="conformance-pill" id="conformance-summary">Pending</span>
+          </div>
+          <p class="hint">Self-verifies manifest schema, network DAG, BYOK router, peer consent gate, and CORS reachability.</p>
+          <div id="conformance-list" class="conformance-list"></div>
+        </section>
+
+        <section class="card">
+          <h2>4. Peer Federation Boundary</h2>
+          <p class="hint">Explicit consent is required before contacting any origin in <code>allowed_peers</code>.</p>
+          <div class="peer-row">
+            <input id="peer-origin" type="url" value="https://worldwideagenticweb.org" />
+            <button id="check-peer-btn" type="button">Inspect Peer</button>
+          </div>
+          <pre id="peer-output" class="trace-box">No peer contacted yet.</pre>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

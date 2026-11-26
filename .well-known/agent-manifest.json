@@ -1,0 +1,5 @@
+{
+  "manifest": "../agent-manifest.json",
+  "spec_profile": "worldwide-agentic-web-mvp-0.3",
+  "brand": "OpenGrant Mesh"
+}
