@@ -16,10 +16,11 @@ Architecture & Conformance Deck (6-slide PDF): [`docs/opengrant-mesh-deck.pdf`](
      - `milestone_budget_auditor_agent` — evaluates official rubric weights, milestone splits, and expected value per hour (EV/hr).
      - `proposal_synthesizer_agent` — generates a submission-ready brief and shortlist.
      - `peer_federation_broker` — enforces `allowed_peers` and explicit visitor consent before cross-origin manifest inspection.
-3. **Browser-Side Runtime ([`runtime.js`](runtime.js) + [`site-actions.js`](site-actions.js))**:
+3. **Browser-Side Runtime ([`runtime.js`](runtime.js) + [`site-actions.js`](site-actions.js) + [`grant-guard.js`](grant-guard.js))**:
    - Executes 100% in the visitor's browser tab with zero server-side agent execution.
    - **BYOK LLM Router**: Supports Mozilla Otari, OpenAI, Google Gemini, Anthropic Claude, Local Ollama, and **Offline Demo Mode** (zero API key required) with automatic graceful fallback.
-   - **Interactive Conformance Self-Tester**: Built-in Stage-1 Conformance verifier validating manifest schema, DAG integrity, BYOK routing, peer consent boundaries, and live HTTP reachability.
+   - **Capability Grant Attenuation & Adversarial Guard ([`grant-guard.js`](grant-guard.js))**: Zero-dependency Web Crypto HMAC-SHA256 signing, monotonic parent-to-child scope/audience/expiry/budget attenuation, `NonceRegistry` replay protection, revocation checks, deterministic capability tree serialization (SHA-256), and JSON-LD/manifest injection & prototype-pollution filtering.
+   - **Interactive Conformance Self-Tester**: Built-in Stage-1 Conformance verifier (11/11 live gates, 10/10 offline gates) validating manifest schema, payload safety, DAG integrity, BYOK routing, peer consent boundaries, capability grant attenuation, deterministic tree digest, and live HTTP/CORS reachability.
 
 ## Quickstart
 
@@ -30,12 +31,13 @@ npm run serve
 # Open http://localhost:8080
 ```
 
-## Run Unit & Conformance Tests
+## Run Unit & Adversarial Conformance Tests
 
 Requires Node.js >= 20 (zero external npm dependencies):
 
 ```bash
 npm test
+# 36 / 36 PASS (schema, DAG, BYOK fallback, grant attenuation, replay/tamper/injection/origin-spoof defense)
 ```
 
 ## License

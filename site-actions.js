@@ -3,6 +3,8 @@
  * Licensed under the Apache License, Version 2.0
  */
 
+import { normalizeStrictOrigin } from "./grant-guard.js";
+
 export const PROGRAMS = [
   {
     id: "open-agentic-web",
@@ -312,20 +314,37 @@ export function get_workspace_state(state) {
 
 /**
  * Enforces manifest peer_policy before any cross-origin fetch.
- * Never allows unlisted origins or origins in deny_origins, and requires explicit user consent.
+ * Normalizes origins, rejects userinfo/non-http(s) spoofing, blocks deny_origins,
+ * enforces allowed_peers, and requires explicit user consent.
  */
 export function validatePeerOrigin(origin, manifest, state) {
-  const allowed = Array.isArray(manifest?.allowed_peers) ? manifest.allowed_peers : [];
-  const denied = Array.isArray(manifest?.peer_policy?.deny_origins) ? manifest.peer_policy.deny_origins : [];
-  if (denied.includes(origin)) {
-    return { allowed: false, reason: `Origin ${origin} is explicitly denied by peer_policy.` };
+  const norm = normalizeStrictOrigin(origin);
+  if (!norm.ok) {
+    return { allowed: false, reason: norm.reason };
   }
-  if (!allowed.includes(origin)) {
-    return { allowed: false, reason: `Origin ${origin} is not in manifest.allowed_peers.` };
+  const normalizedOrigin = norm.origin;
+  const allowed = (Array.isArray(manifest?.allowed_peers) ? manifest.allowed_peers : [])
+    .map((o) => normalizeStrictOrigin(o))
+    .filter((r) => r.ok)
+    .map((r) => r.origin);
+  const denied = (Array.isArray(manifest?.peer_policy?.deny_origins) ? manifest.peer_policy.deny_origins : [])
+    .map((o) => normalizeStrictOrigin(o))
+    .filter((r) => r.ok)
+    .map((r) => r.origin);
+
+  if (denied.includes(normalizedOrigin)) {
+    return { allowed: false, reason: `Origin ${normalizedOrigin} is explicitly denied by peer_policy.` };
+  }
+  if (!allowed.includes(normalizedOrigin)) {
+    return { allowed: false, reason: `Origin ${normalizedOrigin} is not in manifest.allowed_peers.` };
   }
   const requiresConsent = manifest?.peer_policy?.require_user_consent !== false;
-  if (requiresConsent && !state.approvedPeers.includes(origin)) {
-    return { allowed: false, needsConsent: true, reason: `Visitor consent required before contacting ${origin}.` };
+  const approvedNormalized = (state?.approvedPeers || [])
+    .map((o) => normalizeStrictOrigin(o))
+    .filter((r) => r.ok)
+    .map((r) => r.origin);
+  if (requiresConsent && !approvedNormalized.includes(normalizedOrigin)) {
+    return { allowed: false, needsConsent: true, reason: `Visitor consent required before contacting ${normalizedOrigin}.` };
   }
-  return { allowed: true };
+  return { allowed: true, origin: normalizedOrigin };
 }

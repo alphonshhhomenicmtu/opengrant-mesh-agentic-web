@@ -15,6 +15,14 @@ import {
   get_workspace_state,
   validatePeerOrigin
 } from "./site-actions.js";
+import {
+  validateManifestPayload,
+  signGrant,
+  delegateGrant,
+  verifyGrantChain,
+  NonceRegistry,
+  serializeCapabilityTree
+} from "./grant-guard.js";
 
 export const PROVIDER_PRESETS = {
   demo: {
@@ -440,6 +448,97 @@ export class AgenticWebRuntime {
       detail: `mode=${demoRun.mode}, traceSteps=${demoRun.trace.length}`
     });
 
+    const manifestSafety = validateManifestPayload(m);
+    checks.push({
+      id: "manifest-payload-safety",
+      name: "Manifest & JSON-LD payload passes injection & origin safety audit",
+      pass: manifestSafety.valid,
+      detail: manifestSafety.valid ? "0 injection/prototype/origin issues" : manifestSafety.errors.join("; ")
+    });
+
+    let attenuationPass = false;
+    let attenuationDetail = "";
+    try {
+      const now = Math.floor(Date.now() / 1000);
+      const demoSecret = "opengrant-conformance-ephemeral-key";
+      const root = await signGrant({
+        jti: "root-grant-1",
+        iss: "https://alphonshhhomenicmtu.github.io",
+        sub: "grant_concierge",
+        aud: "https://alphonshhhomenicmtu.github.io",
+        scopes: ["list_programs", "check_eligibility", "audit_milestone_budget"],
+        nbf: now - 10,
+        exp: now + 300,
+        nonce: "root-nonce-0001"
+      }, demoSecret);
+      const child = await delegateGrant(root, {
+        jti: "child-grant-1",
+        sub: "eligibility_verifier_agent",
+        aud: "https://alphonshhhomenicmtu.github.io",
+        scopes: ["check_eligibility"],
+        exp: now + 120,
+        nonce: "child-nonce-0001"
+      }, demoSecret);
+      const registry = new NonceRegistry();
+      const verified = await verifyGrantChain([root, child], {
+        secret: demoSecret,
+        expectedAudience: "https://alphonshhhomenicmtu.github.io",
+        requiredScope: "check_eligibility",
+        nonceRegistry: registry,
+        nowSeconds: now
+      });
+      const replayed = await verifyGrantChain([root, child], {
+        secret: demoSecret,
+        expectedAudience: "https://alphonshhhomenicmtu.github.io",
+        requiredScope: "check_eligibility",
+        nonceRegistry: registry,
+        nowSeconds: now
+      });
+      let escalatedBlocked = false;
+      try {
+        await delegateGrant(root, {
+          jti: "evil-child",
+          sub: "attacker",
+          aud: "https://alphonshhhomenicmtu.github.io",
+          scopes: ["synthesize_proposal"],
+          exp: now + 60,
+          nonce: "evil-nonce-0001"
+        }, demoSecret);
+      } catch {
+        escalatedBlocked = true;
+      }
+      attenuationPass = verified.valid && !replayed.valid && escalatedBlocked;
+      attenuationDetail = `chainValid=${verified.valid}, replayBlocked=${!replayed.valid}, escalationBlocked=${escalatedBlocked}`;
+
+      const treeA = await serializeCapabilityTree([root, child]);
+      const treeB = await serializeCapabilityTree([{ ...root }, { ...child }]);
+      checks.push({
+        id: "capability-grant-attenuation",
+        name: "Scoped capability grant attenuation, signature & replay guard verified",
+        pass: attenuationPass,
+        detail: attenuationDetail
+      });
+      checks.push({
+        id: "deterministic-capability-tree",
+        name: "Deterministic capability tree serialization produces stable SHA-256 digest",
+        pass: treeA.digest === treeB.digest && treeA.digest.length === 64,
+        detail: `sha256=${treeA.digest.slice(0, 16)}...`
+      });
+    } catch (err) {
+      checks.push({
+        id: "capability-grant-attenuation",
+        name: "Scoped capability grant attenuation, signature & replay guard verified",
+        pass: false,
+        detail: err.message
+      });
+      checks.push({
+        id: "deterministic-capability-tree",
+        name: "Deterministic capability tree serialization produces stable SHA-256 digest",
+        pass: false,
+        detail: "Skipped due to grant error"
+      });
+    }
+
     if (checkLiveHeaders && typeof this.fetchImpl === "function") {
       try {
         const res = await this.fetchImpl("./agent-manifest.json", { method: "HEAD" });
@@ -476,11 +575,16 @@ export class AgenticWebRuntime {
     if (!check.allowed) {
       return { ok: false, ...check };
     }
-    const res = await this.fetchImpl(`${origin.replace(/\/$/, "")}/agent-manifest.json`);
+    const safeOrigin = check.origin || origin.replace(/\/$/, "");
+    const res = await this.fetchImpl(`${safeOrigin}/agent-manifest.json`);
     if (!res.ok) {
       return { ok: false, reason: `HTTP ${res.status} fetching peer manifest.` };
     }
     const peerManifest = await res.json();
-    return { ok: true, origin, brand: peerManifest.brand, networks: peerManifest.networks || [] };
+    const validation = validateManifestPayload(peerManifest);
+    if (!validation.valid) {
+      return { ok: false, reason: `Peer manifest failed schema/safety validation: ${validation.errors.join("; ")}` };
+    }
+    return { ok: true, origin: safeOrigin, brand: peerManifest.brand, networks: peerManifest.networks || [] };
   }
 }

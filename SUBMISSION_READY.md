@@ -14,9 +14,9 @@
 
 ## Verification Summary
 
-- **Automated Unit & Conformance Tests (`npm test`)**: **18 / 18 PASS** (`node --test tests/*.test.mjs`, 0 failures, 0 CJK, 0 secrets).
-- **Interactive Browser Stage-1 Conformance Self-Tester**: **8 / 8 PASSED** on live GitHub Pages.
-- **Headless Chrome Audit**: **0 console errors, 0 HTTP >= 400 errors** at 1920x1080.
+- **Automated Unit & Adversarial Conformance Tests (`npm test`)**: **36 / 36 PASS** (`node --test tests/*.test.mjs`, 0 failures, 0 CJK, 0 secrets).
+- **Interactive Browser Stage-1 Conformance Self-Tester**: **11 / 11 PASSED** on live GitHub Pages (`10 / 10` offline + live HTTP/CORS check).
+- **Headless Chrome Audit**: **0 console errors, 0 page errors, 0 HTTP >= 400 errors** at 1920x1080.
 
 ---
 
@@ -43,7 +43,7 @@ OpenGrant Mesh implements **Worldwide Agentic Web MVP Profile 0.3** with a 4-age
 - Vanilla ES Modules (`HTML5`, `CSS3`, `JavaScript`, `JSON`) — zero build step, zero external CDN dependencies
 - Worldwide Agentic Web MVP Profile 0.3 (`agent-manifest.json`, `.well-known/agent-manifest.json`, `grant_mesh.network.json`, `links.json`)
 - Multi-Provider Visitor BYOK LLM Router (Mozilla Otari, OpenAI, Google Gemini, Anthropic Claude, Local Ollama + Offline Deterministic Demo Mode)
-- Node.js 24 native `node:test` suite (18 tests)
+- Node.js 24 native `node:test` suite (36 tests covering MVP 0.3 schema, DAG routing, BYOK fallback, and adversarial grant attenuation/replay/injection defense)
 
 ### Screenshots (`docs/screenshots/`)
 1. `docs/screenshots/01-dag-pipeline-conformance.png` — 4-Agent Browser DAG Pipeline & 8/8 Stage-1 Conformance Self-Tester
