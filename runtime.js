@@ -57,7 +57,9 @@ export const PROVIDER_PRESETS = {
 
 export class BYOKRouter {
   constructor({ fetchImpl = globalThis.fetch } = {}) {
-    this.fetchImpl = fetchImpl;
+    this.fetchImpl = fetchImpl === globalThis.fetch && typeof globalThis.fetch === "function"
+      ? globalThis.fetch.bind(globalThis)
+      : fetchImpl;
   }
 
   async synthesize({ provider = "demo", routerUrl = "", apiKey = "", model = "", systemPrompt, userPrompt }) {
@@ -165,8 +167,10 @@ export class AgenticWebRuntime {
     this.network = network;
     this.links = links;
     this.state = state;
-    this.fetchImpl = fetchImpl;
-    this.router = new BYOKRouter({ fetchImpl });
+    this.fetchImpl = fetchImpl === globalThis.fetch && typeof globalThis.fetch === "function"
+      ? globalThis.fetch.bind(globalThis)
+      : fetchImpl;
+    this.router = new BYOKRouter({ fetchImpl: this.fetchImpl });
   }
 
   /**
