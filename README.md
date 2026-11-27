@@ -1,6 +1,6 @@
 # OpenGrant Mesh — Open Agentic Web Challenge
 
-An **Open Agentic Website** built for the [Open Agentic Web Challenge](https://openagenticweb.devpost.com/) following the [Worldwide Agentic Web MVP Profile 0.3](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md) specification.
+An **Open Agentic Website** built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/) following the [Worldwide Agentic Web MVP Profile 0.3](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md) specification.
 
 Live Demo: `https://alphonshhhomenicmtu.github.io/opengrant-mesh-agentic-web/`  
 Architecture & Conformance Deck (6-slide PDF): [`docs/opengrant-mesh-deck.pdf`](docs/opengrant-mesh-deck.pdf) · [Live PDF](https://alphonshhhomenicmtu.github.io/opengrant-mesh-agentic-web/opengrant-mesh-deck.pdf)

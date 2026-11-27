@@ -10,7 +10,7 @@ export const PROGRAMS = [
     id: "open-agentic-web",
     name: "Open Agentic Web Challenge",
     platform: "Devpost",
-    url: "https://openagenticweb.devpost.com/",
+    url: "https://cognizant-agenticweb.devpost.com/",
     deadline: "2027-01-11T08:00:00-08:00",
     cashPoolUsd: 10000,
     topPrizeUsd: 5000,
